@@ -100,7 +100,9 @@ public class InputManager : MonoBehaviour, InputSystem_Actions.IPlayerActions, I
     public void OnAttemptCellInteraction(InputAction.CallbackContext context)
     {
         if (context.performed) {
-            PlayspaceService.Instance.Interact();
+            if (!PlayspaceService.Instance.Interact()) {
+                SoundManager.Instance.PlayMouseClick();
+            }
             // BuildingService.Instance.InteractCell();
             // EditService.Instance.InteractCell();
         }

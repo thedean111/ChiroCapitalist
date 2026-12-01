@@ -11,7 +11,7 @@ public class PatientSpawner : MonoBehaviour
     [Range(0.05f, 1f)] public float fadeTime;
 
     public bool activePatient {get; private set;}
-
+    public Tile owningTile;
     private BoxCollider coll;
     private Patient patient;
     private UIDocument adjustmentButtonPivot;
@@ -57,16 +57,24 @@ public class PatientSpawner : MonoBehaviour
     public bool TrySpawnPatient(string animationName, float target) {
         if (activePatient) { return false; }
 
-        coll.enabled = true;
-        activePatient = true;
-        SoundManager.Instance.PlaySpawnSound();
-        patient.transform.localPosition = Vector3.zero;
         patient.SetData(NPCFactory.Instance.GeneratePatientData());
+        activePatient = true;
+        coll.enabled = true;
+        patient.transform.localPosition = Vector3.zero;
         patient.gameObject.SetActive(true);
         patient.PlayAnimationClip(animationName, 0f);
-        PlayspaceService.DitherFadeObject(patient.transform, target, fadeTime, () => {
-            adjustmentButton.SetEnabled(true);
-        });
+
+        if (owningTile.visible) {
+            transform.DOPunchScale(Vector3.one * 0.05f, 0.75f, 2);
+            SoundManager.Instance.PlaySpawnSound();
+            PlayspaceService.DitherFadeObject(patient.transform, target, fadeTime, () => {
+                adjustmentButton.SetEnabled(true);
+            });
+        } else {
+            PlayspaceService.DitherFadeObject(patient.transform, 0, 0f, () => {
+                adjustmentButton.SetEnabled(true);
+            });
+        }
 
         
         return true;

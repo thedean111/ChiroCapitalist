@@ -44,7 +44,7 @@ Material:
     - _Blur: 0
     - _Offset: 0
     - _Rotation: 0
-    - _Time_1: 0.432
+    - _Time_1: 0.483
     - _Time_2: 0.849
     m_Colors:
     - _Color_1: {r: 0, g: 0, b: 0, a: 1}

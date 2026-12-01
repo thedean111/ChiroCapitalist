@@ -34,22 +34,11 @@ public class CameraController : MonoBehaviour
     public float swaySpeed;
     public Vector2 swayStrength; // x - horizontal; y - vertical
     public float tableFocusOrthoOffset = 2;
-    // public Vector2 xLimits;
-    // public Vector2 zLimits;
-    // public float clickDragSpeed = 0.5f; // Units per second
-    // public float inputSpeed = 2f;
-    // public float zoomSpeed = 1f;
-    // public Vector2 zoomClamps = new Vector2(16, 26);
-
-    // public bool holding;
-    // public Vector2 discreteMoveInput;
-
-    // [Header("Minigame Behavior")]
-    // public float minigameZoomLevel = 24;
 
     private CinemachineOrbitalFollow followCam;
     private CinemachineHardLookAt lookCam;
     private CinemachineBasicMultiChannelPerlin cameraNoise;
+    private CinemachineImpulseSource cameraImpulse;
     private float _mgZoomWeight = 0;
     private bool _mgZoomEnforced = false;
     private Sequence _currentBlendSequence;
@@ -61,6 +50,7 @@ public class CameraController : MonoBehaviour
         followCam = vCam.GetComponent<CinemachineOrbitalFollow>();
         lookCam = vCam.GetComponent<CinemachineHardLookAt>();
         cameraNoise = vCam.GetComponent<CinemachineBasicMultiChannelPerlin>();
+        cameraImpulse = vCam.GetComponent<CinemachineImpulseSource>();
         cameraPoses[RoomType.Front] = new CameraPose(
             frontRoomTarget.transform.position,
             vCam.Lens.OrthographicSize
@@ -80,6 +70,13 @@ public class CameraController : MonoBehaviour
     void OnDisable()
     {
         MinigameService.Instance.onRoomTransition -= SwapCameras;
+    }
+
+    /// <summary>
+    /// Applies a momentary impulse shake to the camera
+    /// </summary>
+    public void CameraImpulse(float i) {
+        cameraImpulse.GenerateImpulse();
     }
 
     /// <summary>
@@ -106,34 +103,6 @@ public class CameraController : MonoBehaviour
                 transitionDuration
             ).SetEase(Ease.OutSine)
         );
-    }
-
-    // public void OnPan(Vector2 mouseDelta)
-    // {
-    //     if (!holding) { return; }
-
-    //     // Inverting the value feels better here
-    //     MoveCameraTarget(-mouseDelta, clickDragSpeed);
-    // }
-
-    // public void OnZoom(float dir) {
-    //     // -1 -> zoom out
-    //     //  1 -> zoom in
-    //     float target = Mathf.Clamp((-dir * zoomSpeed) + followCam.FollowOffset.y, zoomClamps.x, zoomClamps.y);
-    //     DOTween.To(() => followCam.FollowOffset.y, x => followCam.FollowOffset.y = x, target, 1).SetEase(Ease.OutQuart);
-    // }
-
-    void Update()
-    {
-        // float time = Time.time * swaySpeed;
-        // // Offset the sampling coordinates so X and Y don't track identically on a diagonal
-        // float noiseX = (Mathf.PerlinNoise(time, 0f) - 0.5f) * 2f;
-        // float noiseY = (Mathf.PerlinNoise(0f, time + 100f) - 0.5f) * 2f;
-
-        // Vector3 swayOffset = new Vector3(noiseX * swayStrength.x, noiseY * swayStrength.y, 0f);
-        
-        // followCam.HorizontalAxis.Value = swayAnchor.x + (noiseX * swayStrength.x);
-        // followCam.VerticalAxis.Value = swayAnchor.y + (noiseY * swayStrength.y);
     }
 
     /// <summary>

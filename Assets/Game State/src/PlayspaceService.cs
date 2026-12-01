@@ -33,7 +33,7 @@ public class PlayspaceService : ServiceState
     //---------------------------------------------------------------------
 
     private PatientSpawner _focusedSpawner;
-
+    private RoomType _activeRoom;
     private int _officeMask;
     private int _spawnMask;
     private Renderer[] _frontRoomRenderers;
@@ -49,6 +49,11 @@ public class PlayspaceService : ServiceState
         _frontRoomRenderers = frontRoomTile.GetComponentsInChildren<Renderer>(true);
         _backRoomRenderers = backRoomTile.GetComponentsInChildren<Renderer>(true);
         _effectiveAlphaID = Shader.PropertyToID("_EffectiveAlpha");
+        _activeRoom = RoomType.Front;
+    }
+
+    public RoomType GetActiveRoom() {
+        return _activeRoom;
     }
 
     void OnEnable()
@@ -77,6 +82,8 @@ public class PlayspaceService : ServiceState
         base.Start();
         _spawnMask = LayerMask.GetMask("SpawnPoint");
         // FadeRooms(RoomType.Front);
+        frontRoomTile.visible = true;
+        backRoomTile.visible = false;
         frontRoomTile.FadeTile(.5f, 1f);
         backRoomTile.FadeTile(.5f, 0f);
     }
@@ -115,30 +122,38 @@ public class PlayspaceService : ServiceState
     /// <summary>
     /// Unity update method.
     /// </summary>
-    public void Interact() {
+    public bool Interact() {
         
-        if (!Active || UIManager.Instance.IsPointerOverUI()) { return; }
+        if (!Active || UIManager.Instance.IsPointerOverUI()) { return true; }
         Debug.Log("Interacting in Playspace manager");
 
         if (_focusedSpawner != null) {
             _focusedSpawner.ToggleOutline(false);
             ServiceManager.Instance.ToggleService<MinigameService>(true);
             MinigameService.Instance.PlayMinigame(_focusedSpawner.GetPatient(), _focusedSpawner.transform.position);
-            return;
+            return true;
         }
+
+        return false;
     }
 
     /// <summary>
     /// The input is the room that should be visible, others should be invisible
     /// </summary>
     public void FadeRooms(RoomType type) {
+        _activeRoom = type;
+
         switch (type) {
             case RoomType.Front:
+            frontRoomTile.visible = true;
+            backRoomTile.visible = false;
             frontRoomTile.FadeTile(0f, 1f);
             backRoomTile.FadeTile(1f, 0f);
             break;
 
             case RoomType.Adjustment:
+            frontRoomTile.visible = false;
+            backRoomTile.visible = true;
             frontRoomTile.FadeTile(1f, 0f);
             backRoomTile.FadeTile(0f, 1f);
             break;

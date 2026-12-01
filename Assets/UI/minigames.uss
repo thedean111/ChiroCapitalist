@@ -11,14 +11,23 @@
 }
 
 .button-mash_background {
-    background-color: rgba(29, 18, 11, 0.74);
+    background-color: rgb(29, 18, 11);
+    position: absolute;
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    right: 6px;
+    top: -8px;
+    bottom: -8px;
+    width: 100%;
 }
 
 .button-mash_input-icon {
-    width: 120px;
+    width: 80px;
     height: 100px;
     position: absolute;
-    left: 50px;
+    left: 64px;
 }
 
 .game-container {
@@ -34,9 +43,11 @@
 
 .patient-patience-bar {
     position: absolute;
-    width: 100%;
     flex-direction: row;
-    top: -15px;
+    top: auto;
+    left: 120px;
+    right: 25px;
+    bottom: 36px;
 }
 
 .patient-patience-bar .unity-progress-bar__progress {
@@ -81,8 +92,58 @@
     border-right-width: 5px;
     border-bottom-width: 5px;
     border-left-width: 5px;
-    border-left-color: rgba(0, 0, 0, 0.27);
-    border-right-color: rgba(0, 0, 0, 0.27);
-    border-top-color: rgba(0, 0, 0, 0.27);
-    border-bottom-color: rgba(0, 0, 0, 0.27);
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    background-color: rgba(29, 18, 11, 0.53);
+}
+
+.button-mash_duration {
+    background-color: rgb(230, 230, 230);
+}
+
+.button-mash-meter {
+    flex-grow: 0;
+    background-color: rgb(0, 0, 0);
+    width: 212px;
+    height: 632px;
+    -unity-material: url("project://database/Assets/Minigames/ui/SpineMeter.mat?fileID=2100000&guid=9e649e2f490a098459c4ba72bc701699&type=2#SpineMeter");
+    scale: 1 1;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+    left: -99px;
+    position: absolute;
+}
+
+.button-mash-container {
+    flex-grow: 1;
+    position: absolute;
+    flex-direction: row;
+    background-color: rgba(29, 18, 11, 0);
+    height: 400px;
+    align-self: center;
+    align-items: center;
+    width: 550px;
+    left: auto;
+    right: -100px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-width: -24px;
+    border-right-width: -24px;
+    border-bottom-width: -24px;
+    border-left-width: -24px;
+    border-left-color: rgb(29, 18, 11);
+    border-right-color: rgb(29, 18, 11);
+    border-top-color: rgb(29, 18, 11);
+    border-bottom-color: rgb(29, 18, 11);
+    transition-duration: 0.4s;
+    transition-timing-function: ease-out-back;
+}
+
+.button-mash-container:disabled {
+    right: -650px;
+    transition-duration: 0.2s;
 }

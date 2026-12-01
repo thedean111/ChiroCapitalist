@@ -17,6 +17,7 @@ public class SpawnPointTile : PatientSpawningTile
         base.Initialize();
 
         foreach (PatientSpawner s in spawnPoints) {
+            s.owningTile = this;
             s.SetReleaseAction(ReleasePatient);
         }
     }

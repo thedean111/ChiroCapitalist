@@ -22,6 +22,7 @@ public class SoundManager : MonoBehaviour
     [Space(5)]public AudioSource crackFX;
     public Vector2 pitchRange;
     [Space(5)]public AudioSource sfx;
+    public AudioSource mouseClick;
 
     [Header("Audio Clips")]
     public List<AudioClip> cracks = new List<AudioClip>();
@@ -33,6 +34,10 @@ public class SoundManager : MonoBehaviour
     [Space(5)]public AudioClip success;
     public AudioClip patientSelect;
     public AudioClip patientSpawn;
+    public AudioClip strengthFirstClick;
+    public AudioClip emptyClickSound;
+    public AudioClip strengthClick;
+    public AnimationCurve strengthPitchShiftCurve;
     //---------------------------------------------------------------------
     // Private
     //---------------------------------------------------------------------
@@ -48,14 +53,27 @@ public class SoundManager : MonoBehaviour
             data.source.Play();
             data.source.volume = 0f;
         }
+
+        mouseClick.clip = emptyClickSound;
+        mouseClick.loop = false;
     }
 
+    public void PlayFirstClick() {
+        sfx.pitch = 1f;
+        sfx.PlayOneShot(strengthFirstClick);
+    }
+    
     public void UpdateMusicWeightScale(float w) {
         float pitch = musicTimerScale.Evaluate(w);
         baseMusic.source.pitch = pitch;
         foreach (MusicData md in minigameMusic) {
             md.source.pitch = pitch;
         }
+    }
+
+    public void PlayStrengthClick(float pitch) {
+        mouseClick.pitch = 1 + strengthPitchShiftCurve.Evaluate(pitch);
+        mouseClick.PlayOneShot(strengthClick);
     }
 
     private void Awake()
@@ -71,6 +89,11 @@ public class SoundManager : MonoBehaviour
         crackFX.PlayOneShot(cracks[Random.Range(0, cracks.Count)]);
     }
 
+    public void PlayMouseClick() {
+        mouseClick.pitch = 1;
+        mouseClick.Play();
+    }
+
     public void PlayPatientSelect() {
         sfx.pitch = 1.0f;
         sfx.PlayOneShot(patientSelect);
@@ -82,8 +105,10 @@ public class SoundManager : MonoBehaviour
     }
 
     public void PlaySpawnSound() {
-        sfx.pitch = 1.0f;
-        sfx.PlayOneShot(patientSpawn);
+        if (PlayspaceService.Instance.GetActiveRoom() == RoomType.Front) {
+            sfx.pitch = 1.0f;
+            sfx.PlayOneShot(patientSpawn);
+        }
     }
 
     public void PlaySuccess() {

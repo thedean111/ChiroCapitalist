@@ -20,6 +20,7 @@ public class Tile : MonoBehaviour
     public event Action<float> OnProgressChange; // callback to be fired when the progress of the focused tile is changed
     public event Action OnProgressComplete;
     public System.Random rng;
+    public bool visible;
 
     //---------------------------------------------------------------------
     // Private

@@ -6,6 +6,8 @@ using UnityEngine.UIElements;
 public partial class ButtonMashProgressBar : VisualElement
 {   
     private float _prog = 0.4f;
+    private float _iconScale = 1f;
+    private float _dur = 0.2f;
     private float _targetOffset = 0.0f;
     private float _targetHeight = 0.0f;
     private Texture2D _inputIcon;
@@ -18,6 +20,17 @@ public partial class ButtonMashProgressBar : VisualElement
             progress.style.scale = new Scale(new Vector3(1, _prog, 1));
         }
     }
+
+
+    [UxmlAttribute] [Range(0f,1f)] 
+    public float targetDuration {
+        get => _dur;
+        set {
+            _dur = Mathf.Clamp01(value);
+            durationProg.style.scale = new Scale(new Vector3(1, _dur, 1));
+        }
+    }
+
     [UxmlAttribute] [Range(0, 100)]
     public float targetOffset {
         get => _targetOffset;
@@ -35,6 +48,14 @@ public partial class ButtonMashProgressBar : VisualElement
         }
     }
 
+    [UxmlAttribute] [Range(0f,2f)] 
+    public float iconScale {
+        get => _iconScale;
+        set {
+            _iconScale = value;
+            inputIconElement.style.scale = new StyleScale(new Scale(Vector3.one * value));
+        }
+    }
     [UxmlAttribute]
     public Texture2D inputIcon {
         get => _inputIcon;
@@ -44,7 +65,9 @@ public partial class ButtonMashProgressBar : VisualElement
         }
     }
 
+
     private VisualElement progress;
+    private VisualElement durationProg;
     private VisualElement target;
     private VisualElement inputIconElement;
     public ButtonMashProgressBar() {
@@ -58,10 +81,20 @@ public partial class ButtonMashProgressBar : VisualElement
         barContainer.AddToClassList("button-mash_bar-container");
 
         VisualElement background = new VisualElement { name = "button-mash_background" };
-        background.style.width = new StyleLength(new Length(100, LengthUnit.Percent));
-        background.style.height = new StyleLength(new Length(100, LengthUnit.Percent));
         background.pickingMode = PickingMode.Ignore;
         background.AddToClassList("button-mash_background");
+
+        durationProg = new VisualElement { name = "button-mash_duration" };
+        durationProg.style.position = Position.Absolute;
+        durationProg.style.top = 0;
+        durationProg.style.bottom = 0;
+        durationProg.style.left = 0;
+        durationProg.style.right = 0;
+        durationProg.style.scale = new StyleScale(new Vector2(1, progressMeter));
+        durationProg.style.transformOrigin = new TransformOrigin(new Length(50f, LengthUnit.Percent), new Length(100f, LengthUnit.Percent));
+        durationProg.pickingMode = PickingMode.Ignore;
+        durationProg.AddToClassList("button-mash_duration");
+
 
         progress = new VisualElement { name = "button-mash_progress" };
         progress.style.position = Position.Absolute;
@@ -83,8 +116,6 @@ public partial class ButtonMashProgressBar : VisualElement
         target.AddToClassList("button-mash_target");
 
         inputIconElement = new VisualElement { name = "button-mash_input-icon" };
-        // inputIconElement.style.width = 100;
-        // inputIconElement.style.height = 100;
         inputIconElement.AddToClassList("button-mash_input-icon");
 
         // -------------------------------------------
@@ -92,6 +123,7 @@ public partial class ButtonMashProgressBar : VisualElement
         // -------------------------------------------
         Add(barContainer);
         Add(inputIconElement);
+        barContainer.Add(durationProg);
         barContainer.Add(background);
         background.Add(target);
         background.Add(progress);

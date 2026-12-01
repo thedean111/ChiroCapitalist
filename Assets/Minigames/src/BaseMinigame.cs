@@ -52,6 +52,7 @@ public class BaseMinigame : MonoBehaviour
     private Tween _rotationTween;
     private float _currentAngle;
     private float _countdownFactor; // 0 - started; 1 - complete
+    protected bool _canInteract;
 
     protected virtual void OnEnable()
     {
@@ -146,6 +147,7 @@ public class BaseMinigame : MonoBehaviour
         _patientPatienceProgress.style.backgroundColor = patienceColors.Evaluate(1f);
 
         _emojiStepSize = (int)(100f / patienceEmojis.Count);
+        _canInteract = true;
     }
 
     /// <summary>
